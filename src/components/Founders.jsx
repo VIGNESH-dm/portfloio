@@ -1,117 +1,73 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Globe, Code, Palette, Cpu, BarChart, Terminal } from 'lucide-react';
-import ceoImg from '../assets/ceo.png';
-import ctoImg from '../assets/cto.png';
+import founderImg from '../assets/founder.jpg';
+import cofounderImg from '../assets/cofounder.jpg';
 
-const OrbitIcon = ({ Icon, index, total }) => {
-  const angle = (index / total) * 2 * Math.PI;
-  const radius = 180;
-  
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      animate={{
-        x: [Math.cos(angle) * radius, Math.cos(angle + 2 * Math.PI) * radius],
-        y: [Math.sin(angle) * radius, Math.sin(angle + 2 * Math.PI) * radius],
-      }}
-      transition={{
-        duration: 20,
-        repeat: Infinity,
-        ease: "linear"
-      }}
-      className="absolute p-3 glass-cyan rounded-full border border-cyan-500/30 z-20"
-    >
-      <Icon className="w-5 h-5 text-cyan-400" />
-    </motion.div>
-  );
-};
+const founders = [
+  {
+    name: 'Gowtham Karthikeyan',
+    role: 'Founder & CEO',
+    bio: 'Leading the strategic vision and growth of Nextup Network. Specializing in scaling businesses through innovative digital solutions.',
+    image: founderImg,
+  },
+  {
+    name: 'Vignesh',
+    role: 'Co-founder',
+    bio: 'Driving technical excellence and product development. Dedicated to building high-quality software architectures and scalable systems.',
+    image: cofounderImg,
+  },
+];
 
-const Founders = () => {
-  const orbitIcons = [Globe, Code, Palette, Cpu, BarChart, Terminal];
-
-  return (
-    <section id="founders" className="py-24 bg-navy-900 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-bold text-white mb-6"
-          >
-            MEET OUR <span className="text-gradient">FOUNDERS</span>
-          </motion.h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            The visionary minds behind Nextup Network, dedicated to building the future of digital solutions.
-          </p>
-        </div>
-
-        <div className="relative flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24">
-          {/* Orbiting Icons Container */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none hidden md:flex">
-            <div className="w-[400px] h-[400px] border border-cyan-500/10 rounded-full animate-spin-slow" />
-            {orbitIcons.map((Icon, i) => (
-              <OrbitIcon key={i} Icon={Icon} index={i} total={orbitIcons.length} />
-            ))}
-          </div>
-
-          {/* Founder 1 */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="group relative z-10"
-          >
-            <div className="relative w-64 h-80 rounded-3xl overflow-hidden glass border-2 border-cyan-500/20 group-hover:border-cyan-500/50 transition-all duration-500">
-              <img src={ceoImg} alt="Gowtham Karthikeyan" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent opacity-60" />
-            </div>
-            <div className="mt-6 text-center">
-              <h3 className="text-2xl font-bold text-white">Gowtham Karthikeyan</h3>
-              <p className="text-cyan-400 font-medium">CEO & Founder</p>
-            </div>
-          </motion.div>
-
-          {/* Curved Arrow (Desktop) */}
-          <div className="hidden md:block w-32 relative">
-             <motion.svg width="120" height="60" viewBox="0 0 120 60" fill="none">
-                <motion.path 
-                  d="M10 30C40 10 80 10 110 30" 
-                  stroke="url(#gradient-arrow)" 
-                  strokeWidth="3" 
-                  strokeLinecap="round" 
-                  initial={{ pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  transition={{ duration: 1.5, delay: 0.5 }}
-                />
-                <defs>
-                  <linearGradient id="gradient-arrow" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#22d3ee" />
-                    <stop offset="100%" stopColor="#06b6d4" />
-                  </linearGradient>
-                </defs>
-             </motion.svg>
-          </div>
-
-          {/* Founder 2 */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="group relative z-10"
-          >
-            <div className="relative w-64 h-80 rounded-3xl overflow-hidden glass border-2 border-cyan-500/20 group-hover:border-cyan-500/50 transition-all duration-500">
-              <img src={ctoImg} alt="Aryan Raj" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent opacity-60" />
-            </div>
-            <div className="mt-6 text-center">
-              <h3 className="text-2xl font-bold text-white">Aryan Raj</h3>
-              <p className="text-cyan-400 font-medium">CTO (Placeholder)</p>
-            </div>
-          </motion.div>
-        </div>
+const FounderCard = ({ name, role, bio, image, index }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 24 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: '-40px' }}
+    transition={{ delay: index * 0.15, duration: 0.5, ease: 'easeOut' }}
+    className="flex flex-col items-center text-center group"
+  >
+    <div className="relative w-56 h-56 sm:w-64 sm:h-64 mb-7">
+      <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-sky-500/30 via-violet-500/20 to-emerald-500/20 opacity-60 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
+      <div className="relative w-full h-full overflow-hidden rounded-2xl border border-white/[0.1] bg-navy-800 shadow-2xl shadow-sky-500/5">
+        <img
+          src={image}
+          alt={`${name} — ${role}`}
+          className="w-full h-full object-cover object-top"
+          loading="lazy"
+          width="256"
+          height="256"
+          style={{
+            filter: 'saturate(1.6) contrast(1.1) brightness(1.08) hue-rotate(-10deg)',
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/30 via-transparent to-transparent pointer-events-none" />
       </div>
-    </section>
-  );
-};
+    </div>
+    <h3 className="text-2xl font-bold text-white mb-1">{name}</h3>
+    <p className="text-sm font-semibold bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent mb-3">{role}</p>
+    <p className="text-sm text-slate-400 max-w-xs leading-relaxed">{bio}</p>
+  </motion.div>
+);
+
+const Founders = () => (
+  <section id="founders" className="py-24 section-bg-founders">
+    <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div className="text-center mb-16">
+        <p className="section-label justify-center">Leadership</p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+          Meet the Founders
+        </h2>
+        <p className="text-slate-400 max-w-xl mx-auto">
+          The people behind Nextup Network — driving innovation in digital marketing and software development.
+        </p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 max-w-4xl mx-auto">
+        {founders.map((f, i) => (
+          <FounderCard key={f.name} index={i} {...f} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Founders;

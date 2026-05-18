@@ -1,104 +1,108 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import logo from '../assets/logo.jpg';
 
+const navLinks = [
+  { name: 'Home', href: '#home' },
+  { name: 'Services', href: '#services' },
+  { name: 'Products', href: '#products' },
+  { name: 'Contact', href: '#contact' },
+];
+
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Founders', href: '#founders' },
-    { name: 'Pricing', href: '#pricing' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'py-4 glass' : 'py-6 bg-transparent'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <motion.div
-              whileHover={{ rotate: 5, scale: 1.1 }}
-              className="relative w-12 h-12 flex items-center justify-center"
-            >
-              <img 
-                src={logo} 
-                alt="Nextup Network Logo" 
-                className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(34,211,238,0.3)]"
-              />
-            </motion.div>
-            <span className="text-2xl font-bold tracking-tighter text-white">
-              NEXTUP<span className="text-cyan-400">NETWORK</span>
+    <nav
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? 'py-3 bg-navy-950/90 backdrop-blur-md shadow-[0_1px_0_rgba(255,255,255,0.04)]'
+          : 'py-5 bg-transparent'
+      }`}
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          {/* Logo */}
+          <a href="#home" className="flex items-center gap-2.5 group">
+            <img
+              src={logo}
+              alt="Nextup Network Logo"
+              className="w-9 h-9 object-contain rounded-lg"
+              width="36"
+              height="36"
+            />
+            <span className="text-lg font-bold tracking-tight text-white">
+              NEXTUP<span className="text-sky-400 ml-0.5">NETWORK</span>
             </span>
-          </div>
+          </a>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          {/* Desktop links */}
+          <div className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors"
+                className="text-[0.84rem] font-medium text-slate-400 hover:text-white transition-colors duration-200"
               >
                 {link.name}
               </a>
             ))}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-6 py-2 bg-cyan-500 text-white rounded-full font-semibold shadow-lg shadow-cyan-500/20 hover:bg-cyan-400 transition-colors"
+            <a
+              href="#contact"
+              className="ml-2 px-5 py-2 bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold rounded-lg transition-colors duration-200"
             >
               Get Started
-            </motion.button>
+            </a>
           </div>
 
-          {/* Mobile Toggle */}
-          <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-white">
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-          </div>
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="md:hidden text-slate-300 hover:text-white transition-colors"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-white/10 mt-4 overflow-hidden"
-          >
-            <div className="px-4 pt-2 pb-6 space-y-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block text-lg font-medium text-slate-300 hover:text-cyan-400 p-2"
-                >
-                  {link.name}
-                </a>
-              ))}
-              <button className="w-full py-3 bg-cyan-500 text-white rounded-xl font-bold shadow-lg shadow-cyan-500/20">
-                Get Started
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile menu */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
+          mobileOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="mx-5 mt-3 p-4 rounded-xl bg-navy-800/95 backdrop-blur-md border border-white/5">
+          <div className="flex flex-col gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="px-3 py-2.5 text-[0.92rem] font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+              >
+                {link.name}
+              </a>
+            ))}
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 py-2.5 bg-sky-500 hover:bg-sky-400 text-white text-center text-sm font-semibold rounded-lg transition-colors"
+            >
+              Get Started
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>
   );
 };
